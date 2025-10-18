@@ -1,3 +1,6 @@
+
+// ata just cursor namer akti js file link kore copy pase marlei hobe//
+
 // loading startTransition/////////////////////
 window.addEventListener("load", () => {
   const loader = document.getElementById("loader");
