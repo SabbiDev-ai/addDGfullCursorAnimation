@@ -1,12 +1,13 @@
-// mouse follower start////////////////////
 // === Select elements ===
 const cursor = document.querySelector('.cursor');
 const headings = document.querySelectorAll('h1, h2');
+const links = document.querySelectorAll('a, button'); // added for Envato-style hover
 
 let mouseX = 0, mouseY = 0;
 let currentX = 0, currentY = 0;
-const speed = parseFloat(getComputedStyle(document.documentElement)
-  .getPropertyValue('--follow-speed'));
+const speed = parseFloat(
+  getComputedStyle(document.documentElement).getPropertyValue('--follow-speed')
+);
 
 // === Smooth cursor motion ===
 function animate() {
@@ -23,13 +24,24 @@ document.addEventListener('mousemove', (e) => {
   mouseY = e.clientY;
 });
 
-// === Hover effect on text ===
+// === Hover effect for text (h1/h2) ===
 headings.forEach((el) => {
   el.addEventListener('mouseenter', () => cursor.classList.add('active'));
   el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
 });
 
+// === Envato-style Hover (arrow + grow circle) ===
+links.forEach((el) => {
+  el.addEventListener('mouseenter', () => {
+    cursor.classList.add('arrow');
+  cursor.textContent = "↠";
+
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.classList.remove('arrow');
+    cursor.textContent = "";
+  });
+});
+
 // === Start animation ===
 animate();
-
-// mouse animetion/////////////////////////////

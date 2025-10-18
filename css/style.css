@@ -12,6 +12,48 @@ ul,ol{
     list-style-type: none;
 }
 /* cursor//////////////////// */
+/* === Cursor Circle === */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  background: var(--cursor-color);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: transparent;
+  transition: transform 0.35s ease, background 0.3s ease, color 0.3s ease;
+  mix-blend-mode: normal;
+}
+
+/* === Hover effect (when over link or text) === */
+.cursor.active {
+  transform: scale(var(--cursor-scale));
+  background: var(--cursor-hover-color);
+  mix-blend-mode: difference;
+}
+
+/* === Arrow active (Envato-style) === */
+.cursor.arrow {
+  transform: scale(4);
+  background: #000000;
+  color: #fff;
+}
+
+/* === Easy customization === */
+:root {
+  --cursor-color: #00eaff;
+  --cursor-hover-color: #ffffff;
+  --cursor-size: 12px;
+  --cursor-scale: 5;
+  --follow-speed: 0.12;
+}
 
 /* cursor////////////// */
 h1,h2,h3,h4,h5,h6{
